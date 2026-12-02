@@ -4,30 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동요 번안 데모</title>
-<link rel="artifact-thumbnail" href="songs/umbrella.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Poppins:wght@500;700&display=swap">
 <style>
-/* VOICE  occasion: 아이들 노래, 따뜻하고 밝게. 연구 데모라 정보는 또렷하게
-   IDEA   그림책 노래집: 펼친 면마다 왼쪽은 그림(영상), 오른쪽은 악보 대신 박에 맞춘 가사
-   PICTURE 팀이 만든 가사 영상이 곧 그림. 가사는 음절을 구슬처럼 끊고 강세 음절을 해처럼 칠함
-   COLOUR 흰 바탕, 비 오는 하늘색 띠(#d7ebf8)와 아침 해 노랑(#f4b62a), 글자는 짙은 남청(#18263a)
+/* VOICE  occasion: 아이들 노래, 따뜻하고 밝게. 연구 데모라 방법은 또렷하게
+   IDEA   그림책 노래집: 펼친 면마다 왼쪽은 그림(영상), 오른쪽은 박에 맞춘 가사
+   PICTURE 팀이 만든 가사 영상. 가사는 음절로 끊고 센 박에 놓인 음절을 해처럼 칠함
+   COLOUR 흰 바탕, 하늘색 띠(#d7ebf8)와 아침 해 노랑(#f4b62a), 글자는 짙은 남청(#18263a)
    TYPE   Jua(제목) + Gowun Dodum(한글 본문) + Poppins(영어 가사, 영상 자막과 같은 결)
-   LAYOUT 노트북: 짧은 머리띠 아래 곡마다 영상 7 : 가사 5. 720px 이하: 영상 → 가사로 쌓기 */
+   LAYOUT 노트북: 머리띠(주장 + 방법 3가지 + 근거 수치) 아래 곡마다 영상 7 : 가사 5. 720px 이하는 쌓기 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101826);--ink:light-dark(#18263a,#eef3f9);--soft:light-dark(#4d5b6e,#b7c3d3);--sky:light-dark(#d7ebf8,#16304a);--sun:light-dark(#f4b62a,#f6c552);--sunink:light-dark(#8a5a00,#f6c552);--line:light-dark(#e3eaf1,#25364d);--card:light-dark(#f6fafd,#152235)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:16px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--sky)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-h1{font:400 clamp(34px,5vw,52px)/1.05 Jua,sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
-.lead{font-size:17px;margin:0;max-width:60ch}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.how li{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
-.how b{display:block;font:400 18px/1.2 Jua,sans-serif;margin-bottom:4px}
+h1{font:400 clamp(34px,5vw,52px)/1.05 Jua,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:clamp(16px,1.6vw,18px);margin:0;max-width:62ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.how li{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.how b{display:block;font:400 20px/1.2 Jua,sans-serif;margin-bottom:6px}
+.how .num{display:block;font:500 26px/1 Poppins,sans-serif;color:var(--sunink);margin-top:10px;white-space:nowrap}
+.how .num small{display:block;font:15px "Gowun Dodum",sans-serif;color:var(--soft);margin-top:4px;white-space:normal}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{font:400 17px Jua,sans-serif;color:var(--ink);text-decoration:none;background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--sun);outline:none}
 .song{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
 .song+.song{margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:2px dashed var(--line)}
 .vid{position:sticky;top:16px}
@@ -35,100 +39,73 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#
 .cap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:12px}
 h2{font:400 clamp(28px,3.4vw,38px)/1.1 Jua,sans-serif;margin:0}
 .en-title{font:500 17px Poppins,sans-serif;color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.note{font-size:15px;color:var(--soft);margin:6px 0 0}
 .lyr{list-style:none;margin:0;padding:0}
-.lyr li{padding:11px 0;border-bottom:1px solid var(--line)}
+.lyr li{padding:10px 0;border-bottom:1px solid var(--line)}
 .lyr li:last-child{border-bottom:0}
 .en{font:500 clamp(17px,1.6vw,19px)/1.5 Poppins,sans-serif;display:flex;flex-wrap:wrap;column-gap:.42em}
 .w{white-space:nowrap}
 .s{color:var(--soft)}
-.s+.s::before{content:"·";color:var(--soft);font-weight:400;background:none;padding:0 1px}
+.s+.s::before{content:"·";color:var(--soft);font-weight:400;padding:0 1px}
 .S{font-weight:700;color:var(--ink);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 55%,transparent) 58%)}
 .ko{font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;margin-top:2px}
 .cnt{white-space:nowrap;font-size:13px;color:var(--sunink)}
-.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin:0 0 6px}
+.key{font-size:14px;color:var(--soft);margin:0 0 6px}
 .key .S{padding:0 2px}
-.soon{background:var(--card);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
-.soon b{font:400 22px Jua,sans-serif}
 footer.band{background:var(--sky);font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px;max-width:90ch}
 footer b{color:var(--ink)}
-@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.song{grid-template-columns:minmax(0,1fr)}.vid{position:static}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.song{grid-template-columns:minmax(0,1fr)}.vid{position:static}}
 </style>
 </head>
 <body>
 <header class="band">
-  <div class="wrap head">
-    <div>
-      <h1>멜로디를 아는 동요 번안</h1>
-      <p class="lead">한국 동요를 <b>원래 멜로디 그대로 부를 수 있는 영어 노래</b>로 옮겼습니다. 가사는 AI가 번안하고, 노래도 AI가 불렀습니다. 영어 원곡이 없는 한국 창작 동요로 들어 보세요.</p>
-    </div>
+  <div class="wrap">
+    <h1>멜로디를 아는 동요 번안</h1>
+    <p class="lead">번역은 뜻을 옮기지만, 노래는 <b>센 박에 센 음절이 와야</b> 부를 수 있습니다. 우리는 악보의 박자를 번안의 규칙으로 바꾸고, 사람이 쓴 영어 동요 가사의 통계로 채점표를 만들어, 원래 멜로디로 자연스럽게 불리는 영어 가사를 골랐습니다.</p>
     <ol class="how">
-      <li><b>악보 읽기</b>음표마다 센 박 · 약한 박을 표시한 틀을 만들어 AI에게 줍니다</li>
-      <li><b>채점해 고르기</b>음절 수 · 강세 위치 · 뜻 · 자연스러움으로 후보를 매겨 고릅니다</li>
-      <li><b>노래 합성</b>원곡 가수의 음높이를 따라 SoulX-Singer가 영어로 부릅니다</li>
+      <li><b>① 악보를 규칙으로</b>음표마다 센 박 · 중간 · 약한 박을 표시한 템플릿을 만들어, 강세 음절이 센 박에 오도록 생성 단계부터 제약합니다.
+        <span class="num">22.3% → 2.9%<small>약한 박에 강세가 떨어진 비율 (사람 번안 8.0%)</small></span></li>
+      <li><b>② 사람 가사로 만든 채점표</b>영어 동요 42곡에서 위반이 얼마나 드문지로 벌점 크기를 정하고, 박자 · 뜻 · 자연스러움을 한 점수로 매겨 곡 전체에서 가장 좋은 조합을 고릅니다.
+        <span class="num">4.63 / 5<small>자연스러움 (사람 번안 4.74)</small></span></li>
+      <li><b>③ 노래로 검증</b>고른 가사를 원곡 가수의 음높이로 합성하고, 줄마다 받아 적어 실제로 잘 들리는지 확인했습니다.
+        <span class="num">18.8% → 12.6%<small>받아쓰기 오류, 48곡 중 33곡 개선</small></span></li>
     </ol>
+    <nav id="toc" aria-label="곡 목록"></nav>
   </div>
 </header>
 
 <main class="band">
   <div class="wrap" id="songs"></div>
-  <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
-    <div class="soon"><b>겨울 노래 3곡도 곧 올라옵니다</b><span>창 밖을 보라 · 루돌프 사슴 코 · 울면 안 돼: 영어 원곡과 나란히 비교</span></div>
-  </div>
 </main>
 
 <footer class="band">
   <div class="wrap">
     <p><b>멜로디를 아는 한국 동요 영어 번안</b> · 연세대학교 AI 대학원 8기 김정훈 · 김범식 · 김엄지 · 지도교수 송은우</p>
+    <p>수치는 CSD 동요 50곡 실험 결과입니다. 가사 후보 생성은 Gemini, 노래 합성은 SoulX-Singer를 썼습니다.</p>
     <p>악보와 원곡 녹음: Children's Song Dataset (Choi et al., ISMIR 2020, CC BY-NC-SA 4.0). 노래는 CSD 가수의 목소리로 합성한 연구용 결과물이며 상업적으로 쓰지 않습니다.</p>
   </div>
 </footer>
 
 <script>
 {
-  const songs = [
-    {id: 'umbrella', ko: '우산', en: 'Umbrellas', video: 'songs/umbrella.mp4', poster: 'songs/umbrella.jpg',
-     note: '비 오는 아침, 우산 셋이 나란히 학교에 갑니다.',
-     lines: [
-      ['When SOFT-ly FALL-ing RAIN FILLS the MORN-ing AIR', '이슬비 내리는 이른 아침에', 11],
-      ['THREE um-BREL-las STEP-ping OUT, WALK-ing DOWN the ROAD', '우산 셋이 나란히 걸어갑니다', 12],
-      ['BLUE um-BREL-la, BLACK um-BREL-la, ONE that HAS a HOLE', '파란 우산 검정 우산 찢어진 우산', 13],
-      ['ON THIS NAR-row PATH to SCHOOL', '좁다란 학교 길에', 7],
-      ['ALL THREE LIT-tle ONES', '우산 세 개가', 6],
-      ['with HEADS all TOUCH-ing, THEY are WALK-ing SIDE by SIDE', '이마를 마주대고 걸어갑니다', 12]]},
-    {id: 'sun', ko: '둥근 해가 떴습니다', en: 'The Sun Is Up', video: 'songs/sun.mp4', poster: 'songs/sun.jpg',
-     note: '해가 뜨면 일어나 이 닦고, 세수하고, 밥 먹고 유치원에 가요.',
-     lines: [
-      ['SEE, the SUN is RIS-ing UP HIGH', '둥근 해가 떴습니다', 8],
-      ['GET up OUT of BED right a-WAY', '자리에서 일어나서', 8],
-      ['FIRST of ALL, we MUST BRUSH THEM WELL', '제일 먼저 이를 닦자', 8],
-      ['TOP and BOT-tom, BRUSH THEM WELL', '윗니 아랫니 닦자', 7],
-      ['WASH your FACE so THAT it is CLEAN', '세수할 때는 깨끗이', 8],
-      ['THIS side, THAT side, WASH my NECK', '이쪽 저쪽 목 닦고', 8],
-      ['COMB my HAIR and PUT on MY CLOTHES', '머리 빗고 옷을 입고', 8],
-      ['LOOK in the MIR-ror NOW', '거울을 봅니다', 7],
-      ['CHEW my FOOD and EAT my BREAK-FAST', '꼭꼭 씹어 밥을 먹고', 8],
-      ['GRAB my BAG and SAY "BYE" to YOU', '가방 메고 인사하고', 8],
-      ['OFF to SCHOOL I GO to-DAY', '유치원에 갑니다', 8],
-      ['HAP-pi-ly I MARCH a-WAY', '씩씩하게 갑니다', 7]]}
-  ];
+  const songs = [{"id": "sun", "ko": "둥근 해가 떴습니다", "en": "The Sun Is Up", "video": "songs/sun.mp4", "poster": "songs/sun.jpg", "note": "해가 뜨면 일어나 이 닦고, 세수하고, 밥 먹고 유치원에 가요. 영어 원곡이 없는 한국 창작 동요입니다.", "lines": [{"ko": "둥근 해가 떴습니다", "n": 8, "syl": 8, "w": [[["SEE,", 1]], [["the", 0]], [["SUN", 0]], [["is", 0]], [["RIS", 1], ["ing", 0]], [["UP", 1]], [["HIGH", 1]]]}, {"ko": "자리에서 일어나서", "n": 8, "syl": 8, "w": [[["GET", 1]], [["up", 0]], [["OUT", 0]], [["of", 0]], [["BED", 1]], [["right", 0]], [["a", 0], ["WAY", 1]]]}, {"ko": "제일 먼저 이를 닦자", "n": 8, "syl": 8, "w": [[["FIRST", 1]], [["of", 0]], [["ALL,", 0]], [["we", 0]], [["MUST", 1]], [["BRUSH", 0]], [["THEM", 1]], [["WELL", 1]]]}, {"ko": "윗니 아랫니 닦자", "n": 7, "syl": 7, "w": [[["TOP", 1]], [["and", 0]], [["BOT", 0], ["tom,", 0]], [["BRUSH", 1]], [["THEM", 0]], [["WELL", 1]]]}, {"ko": "세수할 때는 깨끗이", "n": 8, "syl": 8, "w": [[["WASH", 1]], [["your", 0]], [["FACE", 1]], [["so", 0]], [["THAT", 0]], [["it", 1]], [["is", 0]], [["CLEAN", 1]]]}, {"ko": "이쪽 저쪽 목 닦고", "n": 8, "syl": 7, "w": [[["THIS", 1]], [["side,", 0]], [["THAT", 1]], [["side,", 0]], [["WASH", 0]], [["my", 1]], [["NECK", 0]]]}, {"ko": "머리 빗고 옷을 입고", "n": 8, "syl": 8, "w": [[["COMB", 1]], [["my", 0]], [["HAIR", 0]], [["and", 0]], [["PUT", 1]], [["on", 0]], [["MY", 1]], [["CLOTHES", 1]]]}, {"ko": "거울을 봅니다", "n": 7, "syl": 6, "w": [[["LOOK", 1]], [["in", 0]], [["the", 0]], [["MIR", 0], ["ror", 1]], [["NOW", 0]]]}, {"ko": "꼭꼭 씹어 밥을 먹고", "n": 8, "syl": 8, "w": [[["CHEW", 1]], [["my", 0]], [["FOOD", 0]], [["and", 0]], [["EAT", 1]], [["my", 0]], [["BREAK", 1], ["FAST", 1]]]}, {"ko": "가방 메고 인사하고", "n": 8, "syl": 8, "w": [[["GRAB", 1]], [["my", 0]], [["BAG", 0]], [["and", 0]], [["SAY", 1]], [["\"BYE\"", 0]], [["to", 0]], [["YOU", 1]]]}, {"ko": "유치원에 갑니다", "n": 8, "syl": 7, "w": [[["OFF", 1]], [["to", 0]], [["SCHOOL", 0]], [["I", 0]], [["GO", 1]], [["to", 0], ["DAY", 1]]]}, {"ko": "씩씩하게 갑니다", "n": 7, "syl": 7, "w": [[["HAP", 1], ["pi", 0], ["ly", 0]], [["I", 0]], [["MARCH", 1]], [["a", 0], ["WAY", 1]]]}]}, {"id": "umbrella", "ko": "우산", "en": "Umbrellas", "video": "songs/umbrella.mp4", "poster": "songs/umbrella.jpg", "note": "비 오는 아침, 우산 셋이 나란히 학교에 갑니다. 영어 원곡이 없는 한국 창작 동요입니다.", "lines": [{"ko": "이슬비 내리는 이른 아침에", "n": 11, "syl": 11, "w": [[["When", 0]], [["SOFT", 1], ["ly", 0]], [["FALL", 1], ["ing", 0]], [["RAIN", 0]], [["FILLS", 1]], [["the", 0]], [["MORN", 0], ["ing", 0]], [["AIR", 1]]]}, {"ko": "우산 셋이 나란히 걸어갑니다", "n": 12, "syl": 12, "w": [[["THREE", 1]], [["um", 0], ["BREL", 0], ["las", 0]], [["STEP", 1], ["ping", 0]], [["OUT,", 0]], [["WALK", 1], ["ing", 0]], [["DOWN", 0]], [["the", 0]], [["ROAD", 1]]]}, {"ko": "파란 우산 검정 우산 찢어진 우산", "n": 13, "syl": 13, "w": [[["BLUE", 1]], [["um", 0], ["BREL", 0], ["la,", 0]], [["BLACK", 1]], [["um", 0], ["BREL", 0], ["la,", 0]], [["ONE", 1]], [["that", 0]], [["HAS", 0]], [["a", 0]], [["HOLE", 1]]]}, {"ko": "좁다란 학교 길에", "n": 7, "syl": 7, "w": [[["ON", 1]], [["THIS", 1]], [["NAR", 0], ["row", 0]], [["PATH", 1]], [["to", 0]], [["SCHOOL", 1]]]}, {"ko": "우산 세 개가", "n": 6, "syl": 5, "w": [[["ALL", 1]], [["THREE", 0]], [["LIT", 0], ["tle", 1]], [["ONES", 0]]]}, {"ko": "이마를 마주대고 걸어갑니다", "n": 12, "syl": 12, "w": [[["with", 0]], [["HEADS", 1]], [["all", 0]], [["TOUCH", 1], ["ing,", 0]], [["THEY", 0]], [["are", 0]], [["WALK", 1], ["ing", 0]], [["SIDE", 0]], [["by", 0]], [["SIDE", 1]]]}]}, {"id": "rudolph", "ko": "루돌프 사슴코", "en": "Rudolph the Glowing Reindeer", "video": "songs/rudolph.mp4", "poster": "songs/rudolph.jpg", "note": "영어 원곡의 가사가 아니라 한국어 가사를 옮겼습니다. 같은 멜로디에 다른 이야기가 실려 있어요.", "lines": [{"ko": "루돌프 사슴코는", "n": 7, "syl": 7, "w": [[["RU", 1], ["dolph", 0]], [["the", 0]], [["GLOW", 1], ["ing", 0]], [["REIN", 1], ["deer", 0]]]}, {"ko": "매우 반짝이는 코", "n": 7, "syl": 7, "w": [[["HAS", 1]], [["a", 0]], [["ve", 0], ["ry", 0]], [["SHI", 1], ["ny", 0]], [["NOSE", 1]]]}, {"ko": "만일 네가 봤다면", "n": 7, "syl": 7, "w": [[["IF", 1]], [["YOU", 1]], [["have", 0]], [["SEEN", 1]], [["it", 0]], [["SHI", 1], ["ning", 0]]]}, {"ko": "불붙는다 했겠지", "n": 7, "syl": 7, "w": [[["YOU", 1]], [["would", 0]], [["EV", 0], ["en", 0]], [["SAY", 1]], [["it", 0]], [["GLOWS", 1]]]}, {"ko": "다른 모든 사슴들", "n": 7, "syl": 7, "w": [[["ALL", 1]], [["OF", 1]], [["the", 0]], [["O", 1], ["ther", 0]], [["REIN", 1], ["deer", 0]]]}, {"ko": "놀려대며 웃었네", "n": 7, "syl": 7, "w": [[["USED", 1]], [["to", 0]], [["LAUGH", 0]], [["and", 0]], [["CALL", 1]], [["him", 0]], [["NAMES", 1]]]}, {"ko": "가엾은 저 루돌프", "n": 7, "syl": 7, "w": [[["POOR", 1]], [["LONE", 1], ["ly", 0]], [["lit", 1], ["tle", 0]], [["RU", 1], ["dolph", 0]]]}, {"ko": "외톨이가 되었네", "n": 7, "syl": 7, "w": [[["HE", 1]], [["was", 0]], [["AL", 0], ["ways", 0]], [["LEFT", 1]], [["a", 0], ["LONE", 1]]]}, {"ko": "안개낀 성탄절날", "n": 7, "syl": 7, "w": [[["ONE", 1]], [["dark", 0]], [["FOG", 1], ["gy", 0]], [["CHRIST", 1], ["mas", 0]], [["EVE", 1]]]}, {"ko": "산타 말하길", "n": 5, "syl": 5, "w": [[["SAN", 1], ["ta", 0]], [["CAME", 1]], [["to", 0]], [["SAY", 1]]]}, {"ko": "루돌프가 밝으니", "n": 7, "syl": 7, "w": [[["RU", 1], ["dolph", 0]], [["WITH", 1]], [["your", 0]], [["LIGHT", 1]], [["so", 0]], [["BRIGHT", 1]]]}, {"ko": "썰매를 끌어주렴", "n": 7, "syl": 7, "w": [[["PULL", 1]], [["my", 0]], [["SLEIGH", 1]], [["a", 0], ["LONG", 1]], [["to", 0], ["NIGHT", 1]]]}, {"ko": "그 후론 사슴들이", "n": 7, "syl": 7, "w": [[["ALL", 1]], [["OF", 1]], [["the", 0]], [["REIN", 1], ["deer", 0]], [["LOVED", 1]], [["him", 0]]]}, {"ko": "그를 매우 사랑했네", "n": 8, "syl": 8, "w": [[["CHEERED", 1]], [["for", 0]], [["HIM", 0]], [["with", 0]], [["JOY", 1]], [["in", 0]], [["their", 0]], [["HEARTS", 1]]]}, {"ko": "루돌프 사슴코는", "n": 7, "syl": 7, "w": [[["RU", 1], ["dolph", 0]], [["the", 0]], [["GLOW", 1], ["ing", 0]], [["REIN", 1], ["deer", 0]]]}, {"ko": "길이 길이 기억되리", "n": 8, "syl": 8, "w": [[["YOU", 1]], [["will", 0]], [["SHINE", 0]], [["for", 0], ["EV", 1], ["er", 0]], [["in", 0]], [["TIME", 1]]]}]}, {"id": "santa", "ko": "울면 안 돼", "en": "Better Not Cry", "video": "songs/santa.mp4", "poster": "songs/santa.jpg", "note": "영어 원곡(Santa Claus Is Coming to Town)이 아니라 한국어 가사 「울면 안 돼」를 옮긴 번안입니다.", "lines": [{"ko": "울면 안 돼 울면 안 돼", "n": 8, "syl": 8, "w": [[["BET", 1], ["ter", 0]], [["NOT", 0]], [["CRY,", 1]], [["BET", 1], ["ter", 0]], [["NOT", 0]], [["CRY", 1]]]}, {"ko": "산타 할아버지는 우는 애들엔", "n": 12, "syl": 12, "w": [[["SAN", 1], ["ta", 0]], [["CLAUS", 0]], [["will", 0]], [["NEV", 1], ["er", 0]], [["GIVE", 0]], [["TOYS", 1]], [["to", 0]], [["KIDS", 0]], [["who", 0]], [["CRY", 1]]]}, {"ko": "선물을 안 주신대요", "n": 8, "syl": 8, "w": [[["HE", 1]], [["WON'T", 0]], [["BRING", 1]], [["A", 0]], [["PRE", 1], ["SENT", 0]], [["TO", 0]], [["YOU", 1]]]}, {"ko": "산타 할아버지는 알고 계신대", "n": 12, "syl": 12, "w": [[["SAN", 1], ["ta", 0]], [["CLAUS", 0]], [["is", 0]], [["WATCH", 1], ["ing", 0]], [["YOU", 0]], [["AND", 1]], [["HE", 0]], [["KNOWS", 0]], [["IT", 0]], [["ALL", 1]]]}, {"ko": "누가 착한 앤지 나쁜 앤지", "n": 10, "syl": 10, "w": [[["WHO", 1]], [["has", 0]], [["BEEN", 0]], [["so", 0]], [["GOOD", 1]], [["and", 0]], [["WHO", 1]], [["has", 0]], [["BEEN", 0]], [["BAD", 1]]]}, {"ko": "오늘 밤에 다녀가신대", "n": 9, "syl": 9, "w": [[["HE", 1]], [["is", 0]], [["COM", 1], ["ing", 0]], [["TO", 1]], [["your", 0]], [["HOUSE", 1]], [["TO", 0], ["NIGHT", 1]]]}, {"ko": "잠 잘 때나 일어날 때", "n": 8, "syl": 8, "w": [[["WHEN", 1]], [["you", 0]], [["SLEEP", 1]], [["and", 0]], [["WHEN", 1]], [["you", 0]], [["GET", 0]], [["UP", 1]]]}, {"ko": "짜증낼 때 장난할 때도", "n": 9, "syl": 9, "w": [[["WHEN", 1]], [["you", 0]], [["WHINE", 1]], [["or", 0]], [["WHEN", 1]], [["you", 0]], [["PLAY", 0]], [["a", 0], ["ROUND", 1]]]}, {"ko": "산타 할아버지는", "n": 7, "syl": 7, "w": [[["GOOD", 1]], [["old", 0]], [["SAN", 1], ["ta", 0]], [["CLAUS", 1]], [["HIM", 0], ["SELF", 1]]]}, {"ko": "모든 것을 알고 계신대", "n": 9, "syl": 9, "w": [[["HE", 0]], [["is", 0]], [["WATCH", 1], ["ing", 0]], [["SO", 0]], [["HE", 0]], [["KNOWS", 1]], [["IT", 0]], [["ALL", 1]]]}, {"ko": "울면 안 돼 울면 안 돼", "n": 8, "syl": 8, "w": [[["BET", 1], ["ter", 0]], [["NOT", 0]], [["CRY,", 1]], [["BET", 1], ["ter", 0]], [["NOT", 0]], [["CRY", 1]]]}, {"ko": "산타 할아버지는 우리 마을을", "n": 12, "syl": 12, "w": [[["SAN", 1], ["ta", 0]], [["CLAUS", 0]], [["is", 0]], [["COM", 1], ["ing", 0]], [["RIGHT", 0]], [["TO", 1]], [["our", 0]], [["LIT", 0], ["tle", 0]], [["TOWN", 1]]]}, {"ko": "오늘 밤에 다녀가신대", "n": 9, "syl": 9, "w": [[["HE", 1]], [["IS", 0]], [["COM", 1], ["ING", 0]], [["TO", 1]], [["OUR", 0]], [["TOWN", 1]], [["TO", 0], ["NIGHT", 1]]]}]}];
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const isStress = p => /[A-Z]/.test(p.replace(/I\b/g, '')) && p === p.toUpperCase() && /[A-Z]/.test(p);
-  const lineHtml = (txt) => {
+  const PROPER = new Set(['santa', 'claus', 'rudolph', 'christmas', 'eve']);
+  const lineHtml = words => {
     let first = true;
-    return txt.split(' ').map(word => {
-      const parts = word.split('-');
-      return '<span class="w">' + parts.map(p => {
-        const stressed = isStress(p) && p.replace(/[^A-Za-z]/g, '') !== 'I';
-        let shown = p.toLowerCase().replace(/\bi\b/g, 'I');
-        if (first) { shown = shown.replace(/[a-z]/, c => c.toUpperCase()); first = false; }
-        return `<span class="s${stressed ? ' S' : ''}">${esc(shown)}</span>`;
-      }).join('') + '</span>';
+    return words.map(w => {
+      const proper = PROPER.has(w.map(x => x[0]).join('').toLowerCase().replace(/[^a-z]/g, ''));
+      return '<span class="w">' + w.map(([p, strong], j) => {
+      let shown = p.toLowerCase().replace(/\bi\b/g, 'I').replace(/\bi'/g, "I'");
+      if (proper && j === 0) shown = shown.replace(/[a-z]/, c => c.toUpperCase());
+      if (first) { shown = shown.replace(/[A-Za-z]/, c => c.toUpperCase()); first = false; }
+      return `<span class="s${strong ? ' S' : ''}">${esc(shown)}</span>`;
+    }).join('') + '</span>';
     }).join('');
   };
-  const syl = txt => txt.split(/[\s-]+/).filter(p => /[A-Za-z]/.test(p)).length;
+  document.getElementById('toc').innerHTML = songs.map(s => `<a href="#${s.id}">${esc(s.ko)}</a>`).join('');
   document.getElementById('songs').innerHTML = songs.map(s => `
     <section class="song" id="${s.id}">
       <div class="vid">
@@ -137,14 +114,13 @@ footer b{color:var(--ink)}
         <p class="note">${esc(s.note)}</p>
       </div>
       <div>
-        <p class="key"><span><span class="S">진하게</span> = 센 박에 오는 강세 음절</span><span>· = 음절 경계</span></p>
-        <ul class="lyr">${s.lines.map(([en, ko, n]) => `
-          <li><div class="en">${lineHtml(en)}</div>
-          <div class="ko"><span>${esc(ko)}</span><span class="cnt">${syl(en) === n ? `음표 ${n} = 음절 ${n}` : `음표 ${n} · 음절 ${syl(en)} (끝음 늘여 부르기)`}</span></div></li>`).join('')}
+        <p class="key"><span class="S">진하게</span> = 악보에서 센 박에 놓인 음절. 강세가 있는 음절이 이 자리에 오도록 골랐습니다.</p>
+        <ul class="lyr">${s.lines.map(l => `
+          <li><div class="en">${lineHtml(l.w)}</div>
+          <div class="ko"><span>${esc(l.ko)}</span>${l.syl === l.n ? '' : '<span class="cnt">끝음 늘여 부르기</span>'}</div></li>`).join('')}
         </ul>
       </div>
     </section>`).join('');
-  // 한 곡을 재생하면 다른 곡은 멈춤
   const vids = [...document.querySelectorAll('video')];
   vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
 }
