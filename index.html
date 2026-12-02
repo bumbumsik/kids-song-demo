@@ -54,6 +54,31 @@ h2{font:400 clamp(28px,3.4vw,38px)/1.1 Jua,sans-serif;margin:0}
 .cnt{white-space:nowrap;font-size:13px;color:var(--sunink)}
 .key{font-size:14px;color:var(--soft);margin:0 0 6px}
 .key .S{padding:0 2px}
+.tabs{display:flex;gap:6px;margin-top:22px;border-bottom:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.tabs button{font:400 18px Jua,sans-serif;color:var(--soft);background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sun)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cmp-lead{font-size:17px;margin:0 0 10px;max-width:70ch}
+.legend{margin:0 0 28px;padding-left:1.4em;color:var(--soft)}
+.legend b{color:var(--ink)}
+.cmp-song+.cmp-song{margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,44px);border-top:2px dashed var(--line)}
+.cmp-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.cmp-ko{color:var(--soft);font-size:15px;margin:0 0 14px}
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ver{background:var(--card);border-radius:16px;padding:16px 18px}
+.ver.final{background:color-mix(in srgb,var(--sun) 16%,var(--bg))}
+.ver h3{font:400 19px/1.2 Jua,sans-serif;margin:0 0 2px}
+.ver .who{font-size:13px;color:var(--soft);margin:0 0 10px}
+.play{display:inline-flex;align-items:center;gap:8px;font:400 16px Jua,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;margin-bottom:10px}
+.play[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+.play:focus-visible{outline:3px solid var(--sunink);outline-offset:2px}
+.ver ul{list-style:none;margin:0;padding:0}
+.ver li{font:500 15.5px/1.45 Poppins,sans-serif;padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.fit{font:13px "Gowun Dodum",sans-serif;white-space:nowrap;color:var(--soft);flex:none}
+.ver li>span:first-child{flex:1 1 auto}
+nav[hidden],[role=tabpanel][hidden]{display:none}
+.fit.bad{color:#c0451a;font-weight:700}
+@media(max-width:900px){.vers{grid-template-columns:minmax(0,1fr)}}
 footer.band{background:var(--sky);font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px;max-width:90ch}
 footer b{color:var(--ink)}
@@ -67,12 +92,25 @@ footer b{color:var(--ink)}
   <div class="wrap">
     <h1>멜로디를 아는 동요 번안</h1>
     <p class="lead">번역은 뜻을 옮기지만, 노래는 <b>음표 수만큼 음절이 있고, 센 박에 센 음절이 와야</b> 부를 수 있습니다. 우리는 악보에서 음표마다 센 박과 약한 박을 읽어 번안의 규칙(템플릿)으로 만들고, 그 규칙에 맞춰 영어 가사 후보를 여러 개 만들었습니다. 그다음 사람이 쓴 영어 동요 가사의 통계로 만든 채점표로 <b>박자 · 강세 · 뜻 · 자연스러움</b>을 함께 따져 가장 잘 불리는 가사를 고르고, 원곡 가수의 음높이를 따라 노래로 합성했습니다.</p>
+    <div class="tabs" role="tablist" aria-label="보기">
+      <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="true">데모 노래 4곡</button>
+      <button role="tab" id="tab-cmp" aria-controls="panel-cmp" aria-selected="false" tabindex="-1">작은 모델 비교</button>
+    </div>
     <nav id="toc" aria-label="곡 목록"></nav>
   </div>
 </header>
 
 <main class="band">
-  <div class="wrap" id="songs"></div>
+  <div class="wrap" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo"><div id="songs"></div></div>
+  <div class="wrap" id="panel-cmp" role="tabpanel" aria-labelledby="tab-cmp" hidden>
+    <p class="cmp-lead">같은 채점표를 <b>보상</b>으로 바꿔 작은 공개 모델(Gemma 4 12B)을 가르쳤습니다(GRPO). 학습에 쓰지 않은 두 곡에서 세 가지 가사를 같은 목소리로 불렀습니다. 버튼을 눌러 하나씩 들어 보세요.</p>
+    <ol class="legend">
+      <li><b>학습 전</b> 작은 모델이 한 번에 쓴 가사</li>
+      <li><b>채점표로 학습한 뒤</b> 같은 모델이 한 번에 쓴 가사</li>
+      <li><b>최종</b> 큰 모델(Gemini)의 후보 여러 개를 채점표로 고른 가사 (데모 노래와 같은 방법)</li>
+    </ol>
+    <div id="cmp"></div>
+  </div>
 </main>
 
 <footer class="band">
@@ -129,8 +167,47 @@ footer b{color:var(--ink)}
     e.preventDefault();
     document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
+  const cmp = [{"sid": "kr030", "title": "기쁘다 구주 오셨네", "part": "1절", "ko": ["기쁘다 구주 오셨네 만백성 맞아라", "온 교회여 다 일어나", "다 찬양하여라 찬양하여라", "다 찬양 찬양하여라"], "vers": [{"key": "base", "audio": "compare/kr030_base.mp3", "lines": [{"t": "Joy to the world, Christ is here", "s": 7, "n": 9}, {"t": "Come, all people, see", "s": 5, "n": 5}, {"t": "To all the church", "s": 4, "n": 5}, {"t": "Rise up now", "s": 3, "n": 3}, {"t": "Let us praise him all today", "s": 7, "n": 7}, {"t": "Praise him with your heart", "s": 5, "n": 5}, {"t": "Praise him, praise him, praise him all.", "s": 7, "n": 8}]}, {"key": "grpo", "audio": "compare/kr030_grpo.mp3", "lines": [{"t": "Joy to the world, our Savior is here", "s": 9, "n": 9}, {"t": "Come and join the crowd", "s": 5, "n": 5}, {"t": "To all the church folk", "s": 5, "n": 5}, {"t": "Rise and stand up", "s": 4, "n": 3}, {"t": "Praise him with all of your heart", "s": 7, "n": 7}, {"t": "Praise him with your heart", "s": 5, "n": 5}, {"t": "Praise him, praise him, praise him to all", "s": 8, "n": 8}]}, {"key": "final", "audio": "compare/kr030_final.mp3", "lines": [{"t": "Joy to the world, the King is coming", "s": 9, "n": 9}, {"t": "Greet the newborn King", "s": 5, "n": 5}, {"t": "And all together", "s": 5, "n": 5}, {"t": "Stand and sing", "s": 3, "n": 3}, {"t": "And praise his name together", "s": 7, "n": 7}, {"t": "Praise the Lord above", "s": 5, "n": 5}, {"t": "And sing, and sing, and praise the Lord", "s": 8, "n": 8}]}]}, {"sid": "kr039", "title": "새싹들이다", "part": "9~12줄", "ko": ["너른 벌판을 달려 나가자", "씩씩하게 나가자", "어깨를 걸고 함께 나가자", "발맞춰 나가자"], "vers": [{"key": "base", "audio": "compare/kr039_base.mp3", "lines": [{"t": "Run out to the wide fields and play all day", "s": 10, "n": 10}, {"t": "March out with a brave heart", "s": 6, "n": 7}, {"t": "Hold hands and walk out to the world together", "s": 11, "n": 10}, {"t": "Walk in step with me", "s": 5, "n": 6}]}, {"key": "grpo", "audio": "compare/kr039_grpo.mp3", "lines": [{"t": "Run across the wide open field and fly away", "s": 12, "n": 10}, {"t": "March out with a happy heart", "s": 7, "n": 7}, {"t": "Link your arms and let's go out together", "s": 10, "n": 10}, {"t": "Walk in step with me too", "s": 6, "n": 6}]}, {"key": "final", "audio": "compare/kr039_final.mp3", "lines": [{"t": "Run out to the field, come on, march along", "s": 10, "n": 10}, {"t": "Bravely as we march along", "s": 7, "n": 7}, {"t": "Join hands as we go, now we march along", "s": 10, "n": 10}, {"t": "Marching on, off we go", "s": 6, "n": 6}]}]}];
+  const LAB = {base: ['① 학습 전', 'Gemma 4 12B · 한 번 생성'], grpo: ['② 채점표로 학습한 뒤', 'Gemma 4 12B · GRPO · 한 번 생성'], final: ['③ 최종', 'Gemini 후보 + 채점표 선택']};
+  document.getElementById('cmp').innerHTML = cmp.map(c => `
+    <section class="cmp-song">
+      <div class="cmp-head"><h2>${esc(c.title)}</h2><span class="en-title">${esc(c.part)}</span></div>
+      <p class="cmp-ko">${c.ko.map(esc).join(' / ')}</p>
+      <div class="vers">${c.vers.map(v => {
+        const ok = v.lines.filter(l => l.s === l.n).length;
+        return `<div class="ver ${v.key}">
+          <h3>${LAB[v.key][0]}</h3><p class="who">${LAB[v.key][1]}</p>
+          <button class="play" type="button" aria-pressed="false" data-src="${v.audio}">▶ 듣기</button>
+          <ul>${v.lines.map(l => `<li><span>${esc(l.t)}</span><span class="fit${l.s === l.n ? '' : ' bad'}">${l.s === l.n ? '음절 맞음' : `${l.s}음절 / 자리 ${l.n}`}</span></li>`).join('')}</ul>
+        </div>`;
+      }).join('')}</div>
+    </section>`).join('');
+  // 탭
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const toc = document.getElementById('toc');
+  const show = t => {
+    tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+    toc.hidden = t.id !== 'tab-demo';
+    stopAll();
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => show(b));
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); show(n); } });
+  });
+  // 재생: 한 번에 하나만
+  const audios = new Map();
+  const media = () => [...document.querySelectorAll('video'), ...audios.values()];
+  function stopAll(except) { media().forEach(m => { if (m !== except) m.pause(); }); document.querySelectorAll('.play').forEach(b => { if (audios.get(b) !== except) { b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ 듣기'; } }); }
+  document.getElementById('cmp').addEventListener('click', e => {
+    const b = e.target.closest('.play'); if (!b) return;
+    let a = audios.get(b);
+    if (!a) { a = new Audio(b.dataset.src); audios.set(b, a); a.addEventListener('ended', () => { b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ 듣기'; }); }
+    if (!a.paused) { a.pause(); b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ 듣기'; return; }
+    stopAll(a); a.currentTime = 0;
+    a.play().then(() => { b.setAttribute('aria-pressed', 'true'); b.textContent = '■ 멈춤'; }).catch(() => {});
+  });
   const vids = [...document.querySelectorAll('video')];
-  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+  vids.forEach(v => v.addEventListener('play', () => stopAll(v)));
 }
 </script>
 </body>
