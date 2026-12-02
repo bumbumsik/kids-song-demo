@@ -113,6 +113,18 @@ footer b{color:var(--ink)}
         </ul>
       </div>
     </section>`).join('');
+  // 열 때는 항상 맨 위부터: 브라우저의 스크롤 위치 복원과 주소의 #곡 이동을 끔
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  const toTop = () => { if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } window.scrollTo(0, 0); };
+  toTop();
+  window.addEventListener('load', toTop);
+  window.addEventListener('pageshow', toTop);
+  // 곡 이름 버튼은 주소에 #을 남기지 않고 부드럽게 이동
+  document.getElementById('toc').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
   const vids = [...document.querySelectorAll('video')];
   vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
 }
