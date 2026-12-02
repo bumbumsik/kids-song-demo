@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동요 번안 데모</title>
+<link rel="artifact-thumbnail" href="songs/umbrella.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Poppins:wght@500;700&display=swap">
+<style>
+/* VOICE  occasion: 아이들 노래, 따뜻하고 밝게. 연구 데모라 정보는 또렷하게
+   IDEA   그림책 노래집: 펼친 면마다 왼쪽은 그림(영상), 오른쪽은 악보 대신 박에 맞춘 가사
+   PICTURE 팀이 만든 가사 영상이 곧 그림. 가사는 음절을 구슬처럼 끊고 강세 음절을 해처럼 칠함
+   COLOUR 흰 바탕, 비 오는 하늘색 띠(#d7ebf8)와 아침 해 노랑(#f4b62a), 글자는 짙은 남청(#18263a)
+   TYPE   Jua(제목) + Gowun Dodum(한글 본문) + Poppins(영어 가사, 영상 자막과 같은 결)
+   LAYOUT 노트북: 짧은 머리띠 아래 곡마다 영상 7 : 가사 5. 720px 이하: 영상 → 가사로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101826);--ink:light-dark(#18263a,#eef3f9);--soft:light-dark(#4d5b6e,#b7c3d3);--sky:light-dark(#d7ebf8,#16304a);--sun:light-dark(#f4b62a,#f6c552);--sunink:light-dark(#8a5a00,#f6c552);--line:light-dark(#e3eaf1,#25364d);--card:light-dark(#f6fafd,#152235)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sky)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:400 clamp(34px,5vw,52px)/1.05 Jua,sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:17px;margin:0;max-width:60ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.how li{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.how b{display:block;font:400 18px/1.2 Jua,sans-serif;margin-bottom:4px}
+.song{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.song+.song{margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:2px dashed var(--line)}
+.vid{position:sticky;top:16px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000}
+.cap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:12px}
+h2{font:400 clamp(28px,3.4vw,38px)/1.1 Jua,sans-serif;margin:0}
+.en-title{font:500 17px Poppins,sans-serif;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.lyr{list-style:none;margin:0;padding:0}
+.lyr li{padding:11px 0;border-bottom:1px solid var(--line)}
+.lyr li:last-child{border-bottom:0}
+.en{font:500 clamp(17px,1.6vw,19px)/1.5 Poppins,sans-serif;display:flex;flex-wrap:wrap;column-gap:.42em}
+.w{white-space:nowrap}
+.s{color:var(--soft)}
+.s+.s::before{content:"·";color:var(--soft);font-weight:400;background:none;padding:0 1px}
+.S{font-weight:700;color:var(--ink);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 55%,transparent) 58%)}
+.ko{font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;margin-top:2px}
+.cnt{white-space:nowrap;font-size:13px;color:var(--sunink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin:0 0 6px}
+.key .S{padding:0 2px}
+.soon{background:var(--card);border-radius:18px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.soon b{font:400 22px Jua,sans-serif}
+footer.band{background:var(--sky);font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:90ch}
+footer b{color:var(--ink)}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.song{grid-template-columns:minmax(0,1fr)}.vid{position:static}.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap head">
+    <div>
+      <h1>멜로디를 아는 동요 번안</h1>
+      <p class="lead">한국 동요를 <b>원래 멜로디 그대로 부를 수 있는 영어 노래</b>로 옮겼습니다. 가사는 AI가 번안하고, 노래도 AI가 불렀습니다. 영어 원곡이 없는 한국 창작 동요로 들어 보세요.</p>
+    </div>
+    <ol class="how">
+      <li><b>악보 읽기</b>음표마다 센 박 · 약한 박을 표시한 틀을 만들어 AI에게 줍니다</li>
+      <li><b>채점해 고르기</b>음절 수 · 강세 위치 · 뜻 · 자연스러움으로 후보를 매겨 고릅니다</li>
+      <li><b>노래 합성</b>원곡 가수의 음높이를 따라 SoulX-Singer가 영어로 부릅니다</li>
+    </ol>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap" id="songs"></div>
+  <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
+    <div class="soon"><b>겨울 노래 3곡도 곧 올라옵니다</b><span>창 밖을 보라 · 루돌프 사슴 코 · 울면 안 돼: 영어 원곡과 나란히 비교</span></div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>멜로디를 아는 한국 동요 영어 번안</b> · 연세대학교 AI 대학원 8기 김정훈 · 김범식 · 김엄지 · 지도교수 송은우</p>
+    <p>악보와 원곡 녹음: Children's Song Dataset (Choi et al., ISMIR 2020, CC BY-NC-SA 4.0). 노래는 CSD 가수의 목소리로 합성한 연구용 결과물이며 상업적으로 쓰지 않습니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const songs = [
+    {id: 'umbrella', ko: '우산', en: 'Umbrellas', video: 'songs/umbrella.mp4', poster: 'songs/umbrella.jpg',
+     note: '비 오는 아침, 우산 셋이 나란히 학교에 갑니다.',
+     lines: [
+      ['When SOFT-ly FALL-ing RAIN FILLS the MORN-ing AIR', '이슬비 내리는 이른 아침에', 11],
+      ['THREE um-BREL-las STEP-ping OUT, WALK-ing DOWN the ROAD', '우산 셋이 나란히 걸어갑니다', 12],
+      ['BLUE um-BREL-la, BLACK um-BREL-la, ONE that HAS a HOLE', '파란 우산 검정 우산 찢어진 우산', 13],
+      ['ON THIS NAR-row PATH to SCHOOL', '좁다란 학교 길에', 7],
+      ['ALL THREE LIT-tle ONES', '우산 세 개가', 6],
+      ['with HEADS all TOUCH-ing, THEY are WALK-ing SIDE by SIDE', '이마를 마주대고 걸어갑니다', 12]]},
+    {id: 'sun', ko: '둥근 해가 떴습니다', en: 'The Sun Is Up', video: 'songs/sun.mp4', poster: 'songs/sun.jpg',
+     note: '해가 뜨면 일어나 이 닦고, 세수하고, 밥 먹고 유치원에 가요.',
+     lines: [
+      ['SEE, the SUN is RIS-ing UP HIGH', '둥근 해가 떴습니다', 8],
+      ['GET up OUT of BED right a-WAY', '자리에서 일어나서', 8],
+      ['FIRST of ALL, we MUST BRUSH THEM WELL', '제일 먼저 이를 닦자', 8],
+      ['TOP and BOT-tom, BRUSH THEM WELL', '윗니 아랫니 닦자', 7],
+      ['WASH your FACE so THAT it is CLEAN', '세수할 때는 깨끗이', 8],
+      ['THIS side, THAT side, WASH my NECK', '이쪽 저쪽 목 닦고', 8],
+      ['COMB my HAIR and PUT on MY CLOTHES', '머리 빗고 옷을 입고', 8],
+      ['LOOK in the MIR-ror NOW', '거울을 봅니다', 7],
+      ['CHEW my FOOD and EAT my BREAK-FAST', '꼭꼭 씹어 밥을 먹고', 8],
+      ['GRAB my BAG and SAY "BYE" to YOU', '가방 메고 인사하고', 8],
+      ['OFF to SCHOOL I GO to-DAY', '유치원에 갑니다', 8],
+      ['HAP-pi-ly I MARCH a-WAY', '씩씩하게 갑니다', 7]]}
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const isStress = p => /[A-Z]/.test(p.replace(/I\b/g, '')) && p === p.toUpperCase() && /[A-Z]/.test(p);
+  const lineHtml = (txt) => {
+    let first = true;
+    return txt.split(' ').map(word => {
+      const parts = word.split('-');
+      return '<span class="w">' + parts.map(p => {
+        const stressed = isStress(p) && p.replace(/[^A-Za-z]/g, '') !== 'I';
+        let shown = p.toLowerCase().replace(/\bi\b/g, 'I');
+        if (first) { shown = shown.replace(/[a-z]/, c => c.toUpperCase()); first = false; }
+        return `<span class="s${stressed ? ' S' : ''}">${esc(shown)}</span>`;
+      }).join('') + '</span>';
+    }).join('');
+  };
+  const syl = txt => txt.split(/[\s-]+/).filter(p => /[A-Za-z]/.test(p)).length;
+  document.getElementById('songs').innerHTML = songs.map(s => `
+    <section class="song" id="${s.id}">
+      <div class="vid">
+        <video controls playsinline preload="metadata" poster="${s.poster}" src="${s.video}"></video>
+        <div class="cap"><h2>${esc(s.ko)}</h2><span class="en-title">${esc(s.en)}</span></div>
+        <p class="note">${esc(s.note)}</p>
+      </div>
+      <div>
+        <p class="key"><span><span class="S">진하게</span> = 센 박에 오는 강세 음절</span><span>· = 음절 경계</span></p>
+        <ul class="lyr">${s.lines.map(([en, ko, n]) => `
+          <li><div class="en">${lineHtml(en)}</div>
+          <div class="ko"><span>${esc(ko)}</span><span class="cnt">${syl(en) === n ? `음표 ${n} = 음절 ${n}` : `음표 ${n} · 음절 ${syl(en)} (끝음 늘여 부르기)`}</span></div></li>`).join('')}
+        </ul>
+      </div>
+    </section>`).join('');
+  // 한 곡을 재생하면 다른 곡은 멈춤
+  const vids = [...document.querySelectorAll('video')];
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+}
+</script>
+</body>
+</html>
