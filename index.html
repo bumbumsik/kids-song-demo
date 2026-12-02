@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui
 .wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--sky)}
 h1{font:400 clamp(34px,5vw,52px)/1.05 Jua,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
-.lead{font-size:clamp(16px,1.6vw,18px);margin:0;max-width:62ch}
+.lead{font-size:clamp(16px,1.6vw,18px);margin:0;max-width:68ch}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .how li{background:var(--bg);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
 .how b{display:block;font:400 20px/1.2 Jua,sans-serif;margin-bottom:6px}
@@ -63,15 +63,7 @@ footer b{color:var(--ink)}
 <header class="band">
   <div class="wrap">
     <h1>멜로디를 아는 동요 번안</h1>
-    <p class="lead">번역은 뜻을 옮기지만, 노래는 <b>센 박에 센 음절이 와야</b> 부를 수 있습니다. 우리는 악보의 박자를 번안의 규칙으로 바꾸고, 사람이 쓴 영어 동요 가사의 통계로 채점표를 만들어, 원래 멜로디로 자연스럽게 불리는 영어 가사를 골랐습니다.</p>
-    <ol class="how">
-      <li><b>① 악보를 규칙으로</b>음표마다 센 박 · 중간 · 약한 박을 표시한 템플릿을 만들어, 강세 음절이 센 박에 오도록 생성 단계부터 제약합니다.
-        <span class="num">22.3% → 2.9%<small>약한 박에 강세가 떨어진 비율 (사람 번안 8.0%)</small></span></li>
-      <li><b>② 사람 가사로 만든 채점표</b>영어 동요 42곡에서 위반이 얼마나 드문지로 벌점 크기를 정하고, 박자 · 뜻 · 자연스러움을 한 점수로 매겨 곡 전체에서 가장 좋은 조합을 고릅니다.
-        <span class="num">4.63 / 5<small>자연스러움 (사람 번안 4.74)</small></span></li>
-      <li><b>③ 노래로 검증</b>고른 가사를 원곡 가수의 음높이로 합성하고, 줄마다 받아 적어 실제로 잘 들리는지 확인했습니다.
-        <span class="num">18.8% → 12.6%<small>받아쓰기 오류, 48곡 중 33곡 개선</small></span></li>
-    </ol>
+    <p class="lead">번역은 뜻을 옮기지만, 노래는 <b>센 박에 센 음절이 와야</b> 부를 수 있습니다. 우리는 악보에서 음표마다 센 박과 약한 박을 읽어 번안의 규칙(템플릿)으로 만들고, 그 규칙에 맞춰 영어 가사 후보를 여러 개 만들었습니다. 그다음 사람이 쓴 영어 동요 가사의 통계로 만든 채점표로 <b>박자 · 강세 · 뜻 · 자연스러움</b>을 함께 따져 가장 잘 불리는 가사를 고르고, 원곡 가수의 음높이를 따라 노래로 합성했습니다.</p>
     <nav id="toc" aria-label="곡 목록"></nav>
   </div>
 </header>
@@ -82,8 +74,8 @@ footer b{color:var(--ink)}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>멜로디를 아는 한국 동요 영어 번안</b> · 연세대학교 AI 대학원 8기 김정훈 · 김범식 · 김엄지 · 지도교수 송은우</p>
-    <p>수치는 CSD 동요 50곡 실험 결과입니다. 가사 후보 생성은 Gemini, 노래 합성은 SoulX-Singer를 썼습니다.</p>
+    <p><b>멜로디를 아는 한국 동요 영어 번안</b> · 연세대학교 공학대학원 인공지능학과 8기 김정훈 · 김범식 · 김엄지 · 지도교수 송은우</p>
+    <p>가사 후보 생성은 Gemini, 노래 합성은 SoulX-Singer를 썼습니다.</p>
     <p>악보와 원곡 녹음: Children's Song Dataset (Choi et al., ISMIR 2020, CC BY-NC-SA 4.0). 노래는 CSD 가수의 목소리로 합성한 연구용 결과물이며 상업적으로 쓰지 않습니다.</p>
   </div>
 </footer>
